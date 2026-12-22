@@ -1,0 +1,325 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SupportPro - Tech Support System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h2>SupportPro</h2>
+    <span>Tech Support System | Admin Panel</span>
+</header>
+
+<div class="container">
+
+<nav class="sidebar">
+    <button class="active" onclick="showPage('dashboard',this)">Dashboard</button>
+    <button onclick="showPage('tickets',this)">Ticket Management</button>
+    <button onclick="showPage('chat',this)">Live Chat</button>
+    <button onclick="showPage('knowledge',this)">Knowledge Base</button>
+    <button onclick="showPage('customers',this)">Customers</button>
+    <button onclick="showPage('agents',this)">Agents</button>
+    <button onclick="showPage('analytics',this)">Analytics</button>
+    <button onclick="showPage('feedback',this)">Feedback</button>
+    <button onclick="showPage('reports',this)">Reports</button>
+    <button onclick="showPage('login',this)">Login / Register</button>
+</nav>
+
+<main>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="page active">
+    <h1>Dashboard</h1>
+    <p>Welcome to SupportPro Admin Dashboard!</p>
+
+    <div class="cards">
+        <div class="card"><h2 id="totalTickets">3</h2><p>Total Tickets</p></div>
+        <div class="card"><h2 id="openTickets">1</h2><p>Open Tickets</p></div>
+        <div class="card"><h2 id="resolvedTickets">1</h2><p>Resolved Tickets</p></div>
+        <div class="card"><h2 id="pendingTickets">1</h2><p>Pending Tickets</p></div>
+    </div>
+
+    <div class="panel">
+        <h3>Recent Activities</h3>
+        <ul id="activityList">
+            <li>SupportPro system started.</li>
+        </ul>
+    </div>
+</section>
+
+<!-- TICKETS -->
+<section id="tickets" class="page">
+    <h1>Ticket Management</h1>
+
+    <div class="panel">
+        <h3>Create New Ticket</h3>
+        <form id="ticketForm">
+            <label>Customer Name</label>
+            <input id="customerName" required placeholder="Enter name">
+
+            <label>Issue</label>
+            <input id="issue" required placeholder="Enter issue">
+
+            <label>Priority</label>
+            <select id="priority">
+                <option>Low</option>
+                <option>Medium</option>
+                <option>High</option>
+            </select>
+
+            <button class="primary">Submit Ticket</button>
+        </form>
+    </div>
+
+    <div class="panel">
+        <h3>All Tickets</h3>
+        <input id="ticketSearch" placeholder="Search tickets...">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Customer</th>
+                    <th>Issue</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="ticketList"></tbody>
+        </table>
+    </div>
+</section>
+
+<!-- LIVE CHAT -->
+<section id="chat" class="page">
+    <h1>Live Chat Support</h1>
+    <div class="panel">
+        <h3>Chat with Support Team</h3>
+
+        <div class="chat-box" id="chatBox">
+            <div class="chat-message">Support: Hello! How can we help you?</div>
+        </div>
+
+        <form id="chatForm" class="chat-form">
+            <input id="chatInput" required placeholder="Type your message">
+            <button class="primary">Send</button>
+        </form>
+    </div>
+</section>
+
+<!-- KNOWLEDGE BASE -->
+<section id="knowledge" class="page">
+    <h1>Knowledge Base</h1>
+
+    <div class="panel">
+        <h3>Search Help Articles</h3>
+        <input id="knowledgeSearch" placeholder="Search articles...">
+
+        <div id="knowledgeList">
+            <div class="item">
+                <h4>How to reset password?</h4>
+                <p>Click forgot password and follow the instructions.</p>
+            </div>
+            <div class="item">
+                <h4>Internet not working?</h4>
+                <p>Check your internet connection and restart your router.</p>
+            </div>
+            <div class="item">
+                <h4>How to contact support?</h4>
+                <p>Create a ticket or use live chat support.</p>
+            </div>
+            <div class="item">
+                <h4>How to update software?</h4>
+                <p>Open settings and check for available updates.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CUSTOMERS -->
+<section id="customers" class="page">
+    <h1>Customer Management</h1>
+
+    <div class="panel">
+        <h3>Add New Customer</h3>
+        <form id="customerForm">
+            <label>Customer Name</label>
+            <input id="newCustomerName" required placeholder="Enter name">
+
+            <label>Email</label>
+            <input type="email" id="newCustomerEmail" required placeholder="Enter email">
+
+            <button class="primary">Add Customer</button>
+        </form>
+    </div>
+
+    <div class="panel">
+        <h3>All Customers</h3>
+        <input id="customerSearch" placeholder="Search customers...">
+
+        <table>
+            <thead>
+                <tr><th>ID</th><th>Name</th><th>Email</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="customerList"></tbody>
+        </table>
+    </div>
+</section>
+
+<!-- AGENTS -->
+<section id="agents" class="page">
+    <h1>Agent Management</h1>
+
+    <div class="panel">
+        <h3>Add New Agent</h3>
+        <form id="agentForm">
+            <label>Agent Name</label>
+            <input id="agentName" required placeholder="Enter agent name">
+
+            <label>Department</label>
+            <input id="agentDepartment" required placeholder="Enter department">
+
+            <label>Status</label>
+            <select id="agentStatus">
+                <option>Available</option>
+                <option>Busy</option>
+                <option>Offline</option>
+            </select>
+
+            <button class="primary">Add Agent</button>
+        </form>
+    </div>
+
+    <div class="panel">
+        <h3>All Agents</h3>
+        <table>
+            <thead>
+                <tr><th>ID</th><th>Name</th><th>Department</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="agentList"></tbody>
+        </table>
+    </div>
+</section>
+
+<!-- ANALYTICS -->
+<section id="analytics" class="page">
+    <h1>Ticket Analytics</h1>
+
+    <div class="cards">
+        <div class="card"><h2 id="resolutionRate">33%</h2><p>Resolution Rate</p></div>
+        <div class="card"><h2 id="weeklyTickets">3</h2><p>Total Tickets</p></div>
+        <div class="card"><h2 id="customerCount">3</h2><p>Total Customers</p></div>
+        <div class="card"><h2 id="agentCount">3</h2><p>Total Agents</p></div>
+    </div>
+
+    <div class="panel">
+        <h3>Ticket Status Summary</h3>
+        <p id="analyticsOpen">Open: 1</p>
+        <p id="analyticsPending">Pending: 1</p>
+        <p id="analyticsResolved">Resolved: 1</p>
+    </div>
+</section>
+
+<!-- FEEDBACK -->
+<section id="feedback" class="page">
+    <h1>Feedback & Surveys</h1>
+
+    <div class="panel">
+        <h3>Submit Your Feedback</h3>
+
+        <form id="feedbackForm">
+            <label>Your Name</label>
+            <input id="feedbackName" required placeholder="Enter name">
+
+            <label>Rating</label>
+            <select id="rating">
+                <option>Excellent</option>
+                <option>Good</option>
+                <option>Average</option>
+                <option>Poor</option>
+            </select>
+
+            <label>Comments</label>
+            <textarea id="comments" required placeholder="Write your feedback"></textarea>
+
+            <button class="primary">Submit Feedback</button>
+        </form>
+
+        <p id="feedbackResult"></p>
+    </div>
+
+    <div class="panel">
+        <h3>Customer Feedback</h3>
+        <ul id="feedbackList"></ul>
+    </div>
+</section>
+
+<!-- REPORTS -->
+<section id="reports" class="page">
+    <h1>Reports</h1>
+
+    <div class="panel">
+        <h3>Support System Report</h3>
+        <p>Total Tickets: <strong id="reportTotal">3</strong></p>
+        <p>Resolved Tickets: <strong id="reportResolved">1</strong></p>
+        <p>Pending Tickets: <strong id="reportPending">1</strong></p>
+        <p>Open Tickets: <strong id="reportOpen">1</strong></p>
+
+        <button class="primary" onclick="window.print()">Print Report</button>
+    </div>
+</section>
+
+<!-- LOGIN -->
+<section id="login" class="page">
+    <h1>Login / Register</h1>
+
+    <div class="panel">
+        <h3>Admin Login</h3>
+
+        <form id="loginForm">
+            <label>Email</label>
+            <input type="email" id="email" required placeholder="Enter email">
+
+            <label>Password</label>
+            <input type="password" id="password" required placeholder="Enter password">
+
+            <button class="primary">Login</button>
+        </form>
+
+        <p id="loginResult"></p>
+        <small>Demo only. Real authentication is not connected.</small>
+    </div>
+
+    <div class="panel">
+        <h3>New User Registration</h3>
+
+        <form id="registerForm">
+            <label>Full Name</label>
+            <input id="regName" required placeholder="Full Name">
+
+            <label>Email</label>
+            <input type="email" id="regEmail" required placeholder="Email">
+
+            <label>Password</label>
+            <input type="password" id="regPassword" required placeholder="Create Password">
+
+            <button class="primary">Register</button>
+        </form>
+
+        <p id="registerResult"></p>
+    </div>
+</section>
+
+</main>
+</div>
+
+<footer>© 2026 SupportPro | Tech Support System</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
